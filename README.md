@@ -1,5 +1,7 @@
 # CappyEditWar
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyEditWar na CappySoft.pl](https://cappysoft.pl/2026/12/26/cappyeditwar/)
+
 **Cała klasa pisze jeden artykuł w Kapipedii, a każda osoba ma tajną rolę: autor, weryfikator, lobbysta albo wandal.** Nad wszystkim czuwa nadredaktorka Kapi z kubkiem melisy. Na koniec otwiera historię zmian i zaczyna śledztwo. Dla klas 7–8 i szkoły średniej: język polski, historia, WOS, informatyka, edukacja medialna.
 
 Działa w przeglądarce, bez kont i bez instalacji, po polsku i angielsku. Bez telefonów działa też offline z jednego pliku [`dist/CappyEditWar.html`](dist/CappyEditWar.html): Kapi pokazuje gotową historię zmian, a śledztwo prowadzicie na głos.
