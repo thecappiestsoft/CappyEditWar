@@ -6,17 +6,23 @@
 <title>CappyEditWar</title>
 <meta name="description" content="Cała klasa pisze jeden artykuł, a każda osoba ma tajną rolę: autor, weryfikator, lobbysta albo wandal. Nad wszystkim czuwa nadredaktorka Kapi. / The whole class writes one article and everyone has a secret role.">
 <meta name="theme-color" content="#1f3a5f">
+<meta name="cappy-a11y" content="v1">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
 <div id="home"></div>
 <div id="stage" hidden></div>
 <div id="phone" hidden></div>
-<div id="toast" role="status" hidden></div>
+<div id="toast" hidden></div>
+<div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="a11y-alert" class="sr-only" role="alert"></div>
 <dialog id="dlg"></dialog>
 <div id="print" aria-hidden="true"></div>
+<script src="js/cappy-a11y.js"></script>
 <script src="js/kapi-room.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/wiki.js"></script>
