@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CappyEditWar</title>
+<title>CappyEditWar – gra klasowa o źródłach i wojnach edycyjnych</title>
+<link rel="canonical" href="https://app.cappysoft.pl/CappyEditWar/">
+<style>.cs-o{display:inline-block;margin-left:.75em;padding:4px 0;color:inherit;text-decoration:underline}html[lang|=en] .cs-o>[lang=pl],html:not([lang|=en]) .cs-o>[lang=en]{display:none}</style>
 <meta name="description" content="Cała klasa pisze jeden artykuł, a każda osoba ma tajną rolę: autor, weryfikator, lobbysta albo wandal. Nad wszystkim czuwa nadredaktorka Kapi. / The whole class writes one article and everyone has a secret role.">
 <meta name="theme-color" content="#1f3a5f">
 <meta name="cappy-a11y" content="v1">
@@ -78,7 +80,8 @@ if (e) e.focus({ preventScroll: true });
 }), { once: true });
 }
 const mainNow = () => { const m = [...document.querySelectorAll('main')].find(x => x.getClientRects().length); if (m && !m.hasAttribute('tabindex')) m.tabIndex = -1; return m; };
-const pageTitle = (app, screen) => { document.title = screen && screen !== app ? screen + ' – ' + app : app; const s = document.querySelector('.skip-link'); if (s) s.textContent = document.documentElement.lang === 'en' ? 'Skip to content' : 'Przejdź do treści'; };
+const TYTUL = document.title;
+const pageTitle = (app, screen) => { document.title = screen && screen !== app ? screen + ' – ' + app : document.documentElement.lang === 'en' ? app : TYTUL; const s = document.querySelector('.skip-link'); if (s) s.textContent = document.documentElement.lang === 'en' ? 'Skip to content' : 'Przejdź do treści'; };
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.skip-link')) { e.preventDefault(); const m = mainNow(); if (m) m.focus(); } });
 const rovingRadios = root => root.querySelectorAll('[role=radiogroup]').forEach(g => { const l = [...g.querySelectorAll('[role=radio]')], on = l.find(x => x.getAttribute('aria-checked') === 'true') || l[0]; l.forEach(x => { x.tabIndex = x === on ? 0 : -1; }); });
 document.addEventListener('keydown', e => {
@@ -1611,7 +1614,7 @@ home.replaceChildren(h('header', 'top', h('b', 'logo', 'CappyEditWar'), h('div',
 h('h2', '', L('Temat artykułu', 'Article topic')), pick, h('div', 'row', btn('', L('Wczytaj własny pakiet', 'Load your own pack'), () => file.click()), btn('lnk', L('Pobierz wybrany jako wzór (JSON)', 'Download the selected one as a template (JSON)'), sample), file), h('p', 'dim', L('Nie piszcie o prawdziwych, żyjących osobach.', 'Do not write about real, living people.')), h('h2', '', L('Lekcja, około 45 minut', 'The lesson, about 45 minutes')), h('div', 'opts', num('read', L('Czytanie źródeł', 'Reading'), 1, 15), num('write', L('Pisanie', 'Writing'), 3, 40), num('fix', L('Naprawianie', 'Fixing'), 1, 15)),
 chk(L('Uczniowie dołączą telefonami lub laptopami (do 60 osób, potrzebny internet)', 'Students join with phones or laptops (up to 60, needs the internet)'), 'phones'), chk(L('Każda zmiana czeka na moją zgodę, zanim pojawi się na ekranie', 'Every change waits for my approval before it appears on the screen'), 'approve'), chk(L('Animacje', 'Animations'), 'motion'), h('details', 'adv', h('summary', '', L('Proporcje ról', 'Role proportions')), h('p', 'dim', L('Przy innej liczbie osób zachowujemy te proporcje.', 'With a different class size we keep these proportions.')), roles), h('div', 'row', btn('go xl', L('Zacznij lekcję', 'Start the lesson'), begin), (() => { const a = h('a', 'lnk', L('Dołącz do redakcji', 'Join a newsroom')); a.href = '#dolacz'; a.onclick = () => setTimeout(() => location.reload(), 0); return a; })()),
 pins.length ? h('h2', '', L('Tablica zaufania', 'Trust Board')) : '', pins.length ? h('div', 'pins', ...pins.map(p => { const b = btn('pin', '', () => { const d = $('dlg'); d.replaceChildren(h('h2', '', p.t), ...p.a.flatMap(s => [h('h3', '', s.t), ...s.p.map(x => h('p', '', x))]), btn('go', L('Zamknij', 'Close'), () => d.close())); openDialog(d); }); b.append(h('b', '', p.t), h('span', '', p.s + '/100'), h('small', '', p.d)); return b; })) : ''),
-h('footer', '', '© 2026 ', link('CappySoft.pl', 'https://cappysoft.pl'), ' · ', link(L('Kod na GitHubie', 'Code on GitHub'), 'https://github.com/thecappiestsoft/CappyEditWar'), ' · ', L('licencja MIT', 'MIT licence')));
+h('footer', '', '© 2026 ', link('CappySoft.pl', 'https://cappysoft.pl'), ' · ', link(L('O aplikacji na CappySoft.pl', 'About this app on CappySoft.pl'), 'https://cappysoft.pl/2026/12/26/cappyeditwar/'), ' · ', link(L('Kod na GitHubie', 'Code on GitHub'), 'https://github.com/thecappiestsoft/CappyEditWar'), ' · ', L('licencja MIT', 'MIT licence')));
 }
 const old = get(KEY); if (old && old.g && STEPS.includes(old.step)) { try { D = old; start0(old.g); C.setLang(g.F.lang); bubble = null; told = { soon: 1 }; if (D.step === 'hunt' && !g.F.seen) g.F.seen = 0; } catch (e) { D = null; g = null; } }
 show(); if (D) speak(intro(D.step), true); R.resume(); window.addEventListener('pagehide', () => { if (D) keep(); });
